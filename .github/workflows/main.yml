@@ -8,11 +8,11 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 8 }
       - run: |
-          unzip -q onepiece1.12.2.zip
-          cd onepiece1.12.2
+          unzip -q onepiece.zip
+          cd onepiece
           chmod +x gradlew
           ./gradlew build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: onepiece1.12.2-jar
-          path: onepiece1.12.2/build/libs/*.jar
+          name: onepiece-jar
+          path: onepiece/build/libs/*.jar
